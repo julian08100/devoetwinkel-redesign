@@ -72,12 +72,13 @@ document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
         { date: '2026-12-25', dag: 'Vr 25 dec', tijd: 'Gesloten' },
         { date: '2026-12-26', dag: 'Za 26 dec', tijd: 'Gesloten' },
         { date: '2026-12-31', dag: 'Do 31 dec', tijd: '9.30 – 16.00 uur' },
-        { date: '2027-01-01', dag: 'Vr 1 jan', tijd: 'Gesloten' }
+        { date: '2027-01-01', dag: 'Vr 1 jan', tijd: 'Gesloten' },
+        { date: '2027-01-02', dag: 'Za 2 jan', tijd: 'Gesloten' }
     ];
     const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Amsterdam' }).format(new Date());
     const komend = dagen.filter(d => d.date >= today);
     if (!komend.length) return;
-    const sleutel = 'feestdagen-popup-2026';
+    const sleutel = 'feestdagen-popup-2026b';
     try { if (sessionStorage.getItem(sleutel)) return; } catch (e) {}
 
     const rijen = komend.map(d => '<div class="feest-row"><span>' + d.dag + '</span><span' + (d.tijd === 'Gesloten' ? ' class="feest-dicht"' : '') + '>' + d.tijd + '</span></div>').join('');
