@@ -779,3 +779,37 @@ footer {
 @media (max-width:600px) { .product-grid { grid-template-columns: repeat(2, 1fr); } }
 
 /* ── SHARED NAV JS HOOK ── */
+
+/* ── POP-UP FEESTDAGEN ── */
+#feestdagen-popup {
+    position: fixed; inset: 0; z-index: 10000;
+    background: rgba(22,19,15,0.55);
+    display: flex; align-items: center; justify-content: center; padding: 20px;
+    opacity: 0; transition: opacity 0.35s;
+}
+#feestdagen-popup.visible { opacity: 1; }
+.feest-box {
+    position: relative; background: var(--cream); color: var(--dark);
+    border-radius: var(--r-lg); padding: 36px 34px 30px;
+    width: 100%; max-width: 400px; text-align: center;
+    box-shadow: 0 24px 60px rgba(22,19,15,0.35);
+    transform: translateY(16px); transition: transform 0.45s cubic-bezier(0.16,1,0.3,1);
+}
+#feestdagen-popup.visible .feest-box { transform: translateY(0); }
+.feest-label { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--taupe); font-weight: 600; margin-bottom: 6px; }
+.feest-box h2 { font-family: var(--serif); font-size: 26px; line-height: 1.2; margin-bottom: 20px; }
+.feest-rows { border-top: 1px solid var(--cream-dark); margin-bottom: 18px; }
+.feest-row { display: flex; justify-content: space-between; padding: 10px 2px; border-bottom: 1px solid var(--cream-dark); font-size: 15px; }
+.feest-row span:first-child { font-weight: 600; }
+.feest-dicht { color: var(--taupe-deep); }
+.feest-wens { font-size: 14px; color: var(--gray); margin-bottom: 20px; }
+.feest-ok {
+    background: var(--ink); color: var(--white); border: 0; border-radius: 999px;
+    padding: 12px 30px; font: 600 14px var(--sans); cursor: pointer; transition: background 0.2s;
+}
+.feest-ok:hover { background: var(--ink-soft); }
+.feest-close {
+    position: absolute; top: 12px; right: 16px; background: none; border: 0;
+    font-size: 26px; line-height: 1; color: var(--gray); cursor: pointer;
+}
+.feest-close:hover { color: var(--dark); }

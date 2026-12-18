@@ -64,6 +64,48 @@ document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
     };
 })();
 
+// ── Pop-up aangepaste openingstijden feestdagen
+// Verschijnt t/m de laatste datum in de lijst (Nederlandse tijd), één keer per bezoek.
+(function () {
+    const dagen = [
+        { date: '2026-12-24', dag: 'Do 24 dec', tijd: '9.30 – 16.00 uur' },
+        { date: '2026-12-25', dag: 'Vr 25 dec', tijd: 'Gesloten' },
+        { date: '2026-12-26', dag: 'Za 26 dec', tijd: 'Gesloten' },
+        { date: '2026-12-31', dag: 'Do 31 dec', tijd: '9.30 – 16.00 uur' },
+        { date: '2027-01-01', dag: 'Vr 1 jan', tijd: 'Gesloten' }
+    ];
+    const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Amsterdam' }).format(new Date());
+    const komend = dagen.filter(d => d.date >= today);
+    if (!komend.length) return;
+    const sleutel = 'feestdagen-popup-2026';
+    try { if (sessionStorage.getItem(sleutel)) return; } catch (e) {}
+
+    const rijen = komend.map(d => '<div class="feest-row"><span>' + d.dag + '</span><span' + (d.tijd === 'Gesloten' ? ' class="feest-dicht"' : '') + '>' + d.tijd + '</span></div>').join('');
+    const o = document.createElement('div');
+    o.id = 'feestdagen-popup';
+    o.innerHTML = '<div class="feest-box" role="dialog" aria-modal="true" aria-labelledby="feest-titel">'
+        + '<button class="feest-close" aria-label="Sluiten">×</button>'
+        + '<p class="feest-label">Feestdagen</p>'
+        + '<h2 id="feest-titel">Aangepaste openingstijden</h2>'
+        + '<div class="feest-rows">' + rijen + '</div>'
+        + '<p class="feest-wens">Wij wensen u fijne feestdagen!</p>'
+        + '<button class="feest-ok">Sluiten</button>'
+        + '</div>';
+    document.body.appendChild(o);
+    const sluit = () => {
+        o.classList.remove('visible');
+        try { sessionStorage.setItem(sleutel, '1'); } catch (e) {}
+        document.removeEventListener('keydown', esc);
+        setTimeout(() => o.remove(), 400);
+    };
+    const esc = e => { if (e.key === 'Escape') sluit(); };
+    o.querySelector('.feest-close').onclick = sluit;
+    o.querySelector('.feest-ok').onclick = sluit;
+    o.addEventListener('click', e => { if (e.target === o) sluit(); });
+    document.addEventListener('keydown', esc);
+    setTimeout(() => { o.classList.add('visible'); o.querySelector('.feest-ok').focus({ preventScroll: true }); }, 600);
+})();
+
 // ── Cookie banner (gekoppeld aan Google Consent Mode)
 (function () {
     const KEUZE = 'dvw-cookie-v2';
